@@ -476,7 +476,7 @@ async function cardForm() {
   const [s, e] = await Promise.all([DB.list('students'), DB.list('exams')]);
   if (!s.length) return toast('Belum ada peserta untuk dicetak.', 1);
   const kl = [...new Set(s.map(x => x.kelas).filter(Boolean))].sort();
-  modal(`<h3>Cetak kartu tes</h3><label>Kelas<select id="c_k"><option value="">Semua kelas</option>${kl.map(k => `<option>${esc(k)}</option>`).join('')}</select></label>
+  modal(`<h3>Cetak Kartu Tes</h3><label>Kelas<select id="c_k"><option value="">Semua kelas</option>${kl.map(k => `<option>${esc(k)}</option>`).join('')}</select></label>
   <label>Paket ujian (menampilkan judul, token, dan durasi)<select id="c_e"><option value="">Tanpa info ujian</option>${e.map(x => `<option value="${x.id}">${esc(x.judul)}</option>`).join('')}</select></label>
   <label class="ck" style="margin-bottom:10px!important"><input type="checkbox" id="c_p" checked> Cetak password peserta</label>
   <small>Hanya peserta berstatus Aktif yang dicetak. Satu halaman A4 memuat 8 kartu.</small>
